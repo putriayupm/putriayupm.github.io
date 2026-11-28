@@ -10,12 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F6F5FA; --ink:#1B1830; --mute:#5E5A75; --violet:#6B4FBB; --soft:#E6E1F4; --line:#D5CFE8; --white:#fff;
+  --paper:#FFF5F8; --ink:#3A1F2B; --mute:#7A5A67; --violet:#C2255C; --soft:#FFE0EB; --line:#F5C2D6; --white:#fff;
   --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --body:"Figtree","Segoe UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#15131F; --ink:#EFEDF8; --mute:#A9A4C2; --violet:#A58DF0; --soft:#26223A; --line:#363150; --white:#1D1A2C}
+  :root{--paper:#1F1218; --ink:#FBE9F0; --mute:#D3A9BC; --violet:#FF8FB8; --soft:#3A1E2B; --line:#55303F; --white:#2A1721}
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -39,22 +39,19 @@ h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800;letter-spacing:-.025em}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{padding:11px 20px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600}
 .btn.main{background:var(--ink);color:var(--paper)}
-.btn:hover{border-color:var(--violet);background:var(--violet);color:#fff}
+.btn:hover{border-color:var(--violet);background:var(--violet);color:var(--paper)}
 .photo{aspect-ratio:4/5;border-radius:28px 28px 28px 4px;background:var(--soft);overflow:hidden;display:grid;place-items:center;font:800 4rem var(--head);color:var(--violet)}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
-/* the stack */
-.stack{display:grid;gap:0;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--white)}
-.layer{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line)}
-.layer:first-child{border-top:0}
-.layer h3{font-size:1.05rem;padding:22px 20px;background:var(--soft);border-right:1px solid var(--line)}
-.layer h3 small{display:block;font:400 .85rem var(--body);color:var(--mute);margin-top:4px}
-.layer ul{list-style:none;padding:14px 22px}
-.layer li{padding:10px 0;border-bottom:1px dashed var(--line)}
-.layer li:last-child{border:0}
-.layer li a{font-weight:600;text-decoration-color:var(--violet);text-underline-offset:3px}
-.layer li span{display:block;color:var(--mute);font-size:.95rem}
-.layer li em{font-style:normal;font-size:.82rem;color:var(--violet);margin-left:6px}
-.stack-note{color:var(--mute);margin-top:14px;font-size:.95rem}
+/* projects */
+.proj{list-style:none;padding:0;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--white)}
+.proj li{display:grid;grid-template-columns:170px 1fr;border-top:1px solid var(--line)}
+.proj li:first-child{border-top:0}
+.proj time{padding:20px;background:var(--soft);border-right:1px solid var(--line);font:700 .95rem var(--head)}
+.proj .body{padding:18px 22px}
+.proj h3{font-size:1.1rem;margin-bottom:2px}
+.proj h3 a{text-decoration-color:var(--violet);text-underline-offset:3px}
+.proj small{display:block;color:var(--violet);font-size:.85rem;margin-bottom:6px}
+.proj p{color:var(--mute);font-size:.97rem}
 /* timeline */
 .tl{list-style:none;border-left:2px solid var(--violet);padding-left:28px;display:grid;gap:26px}
 .tl li{position:relative}
@@ -78,8 +75,8 @@ footer a{margin-right:20px;color:var(--ink);font-weight:600}
 @media(max-width:760px){
   .hero .wrap,.two{grid-template-columns:1fr}
   .photo{max-width:300px}
-  .layer{grid-template-columns:1fr}
-  .layer h3{border-right:0;border-bottom:1px solid var(--line);padding:14px 18px}
+  .proj li{grid-template-columns:1fr}
+  .proj time{border-right:0;border-bottom:1px solid var(--line);padding:12px 18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -99,33 +96,21 @@ footer a{margin-right:20px;color:var(--ink);font-weight:600}
       <a class="btn" href="assets/docs/CV_Putri_Ayu_Pembayun_M.pdf">Download CV</a>
     </div>
   </div>
-  <div class="photo"><img src="assets/photo.png" alt="Portrait of Putri Ayu Pembayun M" onerror="this.remove();this.parentNode.textContent='PA'"></div>
+  <div class="photo"><img src="assets/photo.jpg" alt="Portrait of Putri Ayu Pembayun M" onerror="this.remove();this.parentNode.textContent='PA'"></div>
 </div></header>
 
 <section id="work"><div class="wrap">
-  <h2>Work, from the bottom of the stack up</h2>
-  <div class="stack">
-    <div class="layer"><h3>Logic<small>VHDL</small></h3><ul>
-      <li><a href="https://github.com/lisamzhr/FinproPSD_KomputerSuperskalar">Superscalar Processor Controller</a><em>Nov 2025</em><span>2-way superscalar control unit: instruction decoders, hazard detection (RAW, WAR, WAW, structural, control) and branch resolution, with speedup verified in simulation.</span></li>
-    </ul></div>
-    <div class="layer"><h3>Firmware<small>AVR Assembly, Arduino</small></h3><ul>
-      <li><a href="https://github.com/putriayupm/FinproMBD_Kelompok18">Soil-Based Fertilizer Scheduling System</a><em>Jun 2026</em><span>Two Arduinos talking over SPI in pure assembly. Soil data via ADC, shown on an I2C LCD, logged over UART, with multi-threshold LED and buzzer alerts.</span></li>
-    </ul></div>
-    <div class="layer"><h3>Network<small>Cisco Packet Tracer</small></h3><ul>
-      <li><strong>Multi-Cluster Enterprise Network</strong><span>Three clusters with VLSM (/23 to /30), VLANs, VTP, Rapid PVST, PortFast and BPDU Guard, plus inter-VLAN routing, DHCP, DNS, email, NTP and Syslog.</span></li>
-    </ul></div>
-    <div class="layer"><h3>Devices + cloud<small>ESP32, YOLO</small></h3><ul>
-      <li><a href="https://github.com/putriayupm/UNI505_Stage3_Assignment1">AIoT Educational Prototype</a><em>Samsung Innovation Campus</em><span>ESP32 sensors and ESP32-CAM feeding YOLO object detection and OpenAI GPT, with cloud storage, a live dashboard and voice interaction.</span></li>
-    </ul></div>
-    <div class="layer"><h3>Backend + data<small>Cassandra, PostgreSQL</small></h3><ul>
-      <li><a href="https://github.com/Naputriz/TrackIN">TrackIN</a><em>Group project</em><span>Real-time courier tracking on Apache Cassandra with a FastAPI backend, a GPS simulator and a Leaflet.js live map. Includes an insert benchmark against PostgreSQL.</span></li>
-    </ul></div>
-    <div class="layer"><h3>Applications<small>React, Next.js, Java</small></h3><ul>
-      <li><a href="https://github.com/putriayupm/SmartBin">SmartBin</a><em>Nov 2026, team of 3</em><span>Agentic AI dashboard that replaces fixed waste-pickup schedules with daily ones based on predicted bin levels, weather and holidays. I designed the PostgreSQL schema and the Express API with JWT and role-based access, and connected the React dashboard to it. The scheduler uses Claude with tool calling and validates its output before saving.</span></li>
-      <li><a href="https://github.com/eugeniahwd/watch-list-roulette">FilmRoll</a><em>May 2026</em><span>Watch-list roulette web app with custom recommendation algorithms and TMDB data (Next.js, Express, PostgreSQL).</span></li>
-      <li><a href="https://github.com/lisamzhr/Finpro_OOP">Glamour Groove</a><em>Dec 2025</em><span>2D dress-up and dating simulation game with mini-games and six design patterns (Java, LibGDX, Spring Boot, Railway).</span></li>
-    </ul></div>
-  </div>
+  <h2>Projects</h2>
+  <ul class="proj">
+    <li><time>Nov 2026</time><div class="body"><h3><a href="https://github.com/putriayupm/SmartBin">SmartBin</a></h3><small>React, Express.js, PostgreSQL, Claude API, BMKG API, Mapbox</small><p>Agentic AI dashboard that replaces fixed waste-pickup schedules with daily ones based on predicted bin levels, weather and holidays. I designed the PostgreSQL schema and the Express API with JWT and role-based access, and connected the React dashboard to it. The scheduler uses Claude with tool calling and validates its output before saving.</p></div></li>
+    <li><time>Jun 2026</time><div class="body"><h3><a href="https://github.com/putriayupm/FinproMBD_Kelompok18">Soil-Based Fertilizer Scheduling System</a></h3><small>AVR Assembly, Arduino, SPI, I2C, UART, ADC</small><p>Two Arduinos talking over SPI in pure assembly. Soil data via ADC, shown on an I2C LCD, logged over UART, with multi-threshold LED and buzzer alerts.</p></div></li>
+    <li><time>May 2026</time><div class="body"><h3><a href="https://github.com/Naputriz/TrackIN">TrackIN</a></h3><small>FastAPI, Apache Cassandra, Python, Leaflet.js</small><p>Real-time courier tracking on Apache Cassandra with a FastAPI backend, a GPS simulator and a Leaflet.js live map. Includes an insert benchmark against PostgreSQL.</p></div></li>
+    <li><time>May 2026</time><div class="body"><h3><a href="https://github.com/eugeniahwd/watch-list-roulette">FilmRoll</a></h3><small>Next.js, Express.js, PostgreSQL, TMDB API</small><p>Watch-list roulette web app with custom recommendation algorithms and TMDB data.</p></div></li>
+    <li><time>Dec 2025</time><div class="body"><h3><a href="https://github.com/lisamzhr/Finpro_OOP">Glamour Groove</a></h3><small>Java, LibGDX, Spring Boot, PostgreSQL, Railway</small><p>2D dress-up and dating simulation game with mini-games and six design patterns.</p></div></li>
+    <li><time>Nov 2025</time><div class="body"><h3><a href="https://github.com/lisamzhr/FinproPSD_KomputerSuperskalar">Superscalar Processor Controller</a></h3><small>VHDL</small><p>2-way superscalar control unit: instruction decoders, hazard detection (RAW, WAR, WAW, structural, control) and branch resolution, with speedup verified in simulation.</p></div></li>
+    <li><time>Feb – May 2025</time><div class="body"><h3><a href="https://github.com/putriayupm/UNI505_Stage3_Assignment1">AIoT Educational Prototype, Samsung Innovation Campus</a></h3><small>ESP32, ESP32-CAM, YOLO, OpenAI GPT, cloud storage</small><p>ESP32 sensors and ESP32-CAM feeding YOLO object detection and OpenAI GPT, with cloud storage, a live dashboard and voice interaction.</p></div></li>
+    <li><time>—</time><div class="body"><h3>Multi-Cluster Enterprise Network</h3><small>Cisco Packet Tracer</small><p>Three clusters with VLSM (/23 to /30), VLANs, VTP, Rapid PVST, PortFast and BPDU Guard, plus inter-VLAN routing, DHCP, DNS, email, NTP and Syslog.</p></div></li>
+  </ul>
 </div></section>
 
 <section id="journey"><div class="wrap">
@@ -133,12 +118,12 @@ footer a{margin-right:20px;color:var(--ink);font-weight:600}
   <div class="two">
     <div>
       <ol class="tl">
+        <li><time>Aug 2025 – now</time><h3>Teaching Assistant, Digital System Fundamentals</h3><p>Tutorials on digital logic, plus grading assignments and exams.</p></li>
         <li><time>Jan 2026 – now</time><h3>Vice Head of Finance, IME FTUI</h3><p>Financial planning, budgeting and cash flow for the electrical engineering student association; main liaison to the faculty and department.</p></li>
         <li><time>Feb – Jun 2026</time><h3>Teaching Assistant, Introduction to Engineering Design</h3><p>Guided project-based problem solving and helped organize a prototype exhibition.</p></li>
-        <li><time>Aug 2025 – now</time><h3>Teaching Assistant, Digital System Fundamentals</h3><p>Tutorials on digital logic, plus grading assignments and exams.</p></li>
         <li><time>Aug – Dec 2025</time><h3>Teaching Assistant, Computational Thinking</h3><p>Tutorial sessions on core computational concepts and problem solving.</p></li>
-        <li><time>Aug – Nov 2025</time><h3>Treasurer, NEST UI</h3><p>Ran full-cycle finances, secured event budgets through funding proposals and sponsors, and closed with a profit.</p></li>
         <li><time>Feb – Dec 2025</time><h3>Staff, Entrepreneurship and Finance, IME FTUI</h3><p>Named Best Staff for managing division cash flow and co-organizing merchandise pre-orders and technopreneurship sessions.</p></li>
+        <li><time>Aug – Nov 2025</time><h3>Treasurer, NEST UI</h3><p>Ran full-cycle finances, secured event budgets through funding proposals and sponsors, and closed with a profit.</p></li>
       </ol>
     </div>
     <div class="edu">
@@ -172,9 +157,9 @@ footer a{margin-right:20px;color:var(--ink);font-weight:600}
 
 <script>
 /* ===== EDIT HERE ===== */
-// Put files in assets/gallery/ and list the names. Photos: .png .png .webp. Videos: .mp4 .webm
+// Put files in assets/gallery/ and list the names. Photos: .jpg .png .webp. Videos: .mp4 .webm
 const GALLERY = [
-  // {file:"kegiatan-1.png", alt:"Presenting at Samsung Innovation Campus"},
+  // {file:"kegiatan-1.jpg", alt:"Presenting at Samsung Innovation Campus"},
   // {file:"demo.mp4", alt:"SmartBin demo"},
 ];
 // Put files in assets/docs/ and list them. For Google Drive, use {title:"...", url:"https://drive.google.com/..."}
